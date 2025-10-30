@@ -1,0 +1,179 @@
+body {
+  background: #0f172a; /* deep navy */
+  font-family: "Poppins", sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.app {
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+
+  /* Cyber neon gradient text */
+  background: linear-gradient(90deg, #06b6d4, #3b82f6, #0ea5e9);
+  -webkit-background-clip: text;
+  color: transparent;
+
+  /* Glow effect */
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  animation: glowTitle 2s infinite alternate ease-in-out;
+}
+
+
+
+p {
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 32px);
+  gap: 4px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.cell {
+  width: 32px;
+  height: 32px;
+  background: #1e293b;
+  border-radius: 6px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.cell:hover {
+  transform: scale(1.12);
+  background: #334155;
+}
+
+/* special cells */
+.start {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulse 1s infinite;
+}
+
+.end {
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+  animation: pulse 1s infinite;
+}
+
+.wall {
+  background: #475569;
+  border: 2px solid #64748b;
+}
+
+.path {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: glow 0.5s ease-in;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0px #38bdf8; }
+  100% { box-shadow: 0 0 8px #38bdf8; }
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg,#06b6d4,#3b82f6);
+  font-size: 15px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  opacity: 0.9;
+}
+.legend {
+  opacity: 0.9;
+  margin-bottom: 8px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.btn-reset {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  align-items: center;
+}
+
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Ensure legend uses same colors as grid */
+.legend-box.start {
+  background: #22c55e;
+}
+
+.legend-box.end {
+  background: #ef4444;
+ 
+}
+
+.legend-box.wall {
+  background: #475569;
+  border: 2px solid #64748b;
+}
+
+.legend-box.path {
+  background: #38bdf8;
+  
+}
+.legend span {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
+}
+/* Stop legend glow + animation completely */
+.legend-box.start,
+.legend-box.end,
+.legend-box.path {
+  box-shadow: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
